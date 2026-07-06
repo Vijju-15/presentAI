@@ -45,6 +45,10 @@ CREATE TABLE IF NOT EXISTS sessions (
   completed_at       TIMESTAMPTZ
 );
 
+-- Supports the daily session-creation limit check (GET /limit-status and the
+-- POST / limit check in app/api/sessions.py both filter by user_id + created_at).
+CREATE INDEX IF NOT EXISTS idx_sessions_user_created ON sessions(user_id, created_at);
+
 -- ── Table: slides ─────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS slides (
   id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),

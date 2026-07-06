@@ -57,7 +57,7 @@ class Settings(BaseSettings):
     # ── Application limits ──
     MAX_SLIDES: int = 20                  # max slides per uploaded file
     MAX_AUDIO_DURATION_SECONDS: int = 3600  # 1 hour maximum recording
-    MAX_SESSIONS_PER_DAY: int = 5         # per-user session creation limit
+    MAX_SESSIONS_PER_DAY: int = 2         # per-user session creation limit
 
     # ── Token limits (kept for compatibility; YAML templates now own these) ──
     BRIEF_MAX_TOKENS: int = 450

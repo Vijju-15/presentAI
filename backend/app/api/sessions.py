@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
-from datetime import datetime, timezone, timedelta
 from app.core.deps import get_current_user
 from app.core.supabase_client import get_admin_client
 from app.core.config import settings
+from app.core.daily_window import get_window_bounds
 from app.models.schemas import (
     SessionCreate,
     SessionTitleUpdate,
@@ -28,17 +28,22 @@ async def create_session(payload: SessionCreate, user=Depends(get_current_user))
     sb = get_admin_client()
     _ensure_profile(user.id, user.email or "")
 
-    # daily session limit
-    since = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
+    # daily session limit — anchored to 4:00 AM IST, not a rolling 24h window
+    window_start_utc, next_reset_utc = get_window_bounds()
+    limit = settings.MAX_SESSIONS_PER_DAY
     count_resp = (
         sb.table("sessions")
         .select("id", count="exact")
         .eq("user_id", user.id)
-        .gte("created_at", since)
+        .gte("created_at", window_start_utc.isoformat())
         .execute()
     )
-    if count_resp.count is not None and count_resp.count >= settings.MAX_SESSIONS_PER_DAY:
-        raise HTTPException(429, "Daily session limit reached. Try again tomorrow.")
+    count = count_resp.count or 0
+    if count >= limit:
+        raise HTTPException(429, detail={
+            "message": f"Daily session limit reached ({limit} per day). Resets at 4:00 AM IST.",
+            "reset_at": next_reset_utc.isoformat(), "limit": limit, "used": count,
+        })
 
     resp = (
         sb.table("sessions")
@@ -63,6 +68,35 @@ def _sign_slide_image(sb, path: str | None, ttl_seconds: int = 3600) -> str | No
     except Exception as exc:  # noqa: BLE001
         print(f"[sign url] failed for {path}: {exc!r}")
         return None
+
+
+@router.get("/limit-status")
+async def get_limit_status(user=Depends(get_current_user)):
+    """
+    Reports the caller's daily session-creation quota so the frontend can
+    show remaining uploads + a countdown before they hit the 429.
+
+    Registered before GET /{session_id} — otherwise Starlette would match
+    "limit-status" as a `session_id` path param and this route would never
+    be reached.
+    """
+    sb = get_admin_client()
+    window_start_utc, next_reset_utc = get_window_bounds()
+    limit = settings.MAX_SESSIONS_PER_DAY
+    count_resp = (
+        sb.table("sessions")
+        .select("id", count="exact")
+        .eq("user_id", user.id)
+        .gte("created_at", window_start_utc.isoformat())
+        .execute()
+    )
+    count = count_resp.count or 0
+    return {
+        "used": count,
+        "limit": limit,
+        "remaining": max(0, limit - count),
+        "reset_at": next_reset_utc.isoformat(),
+    }
 
 
 @router.get("/{session_id}")
