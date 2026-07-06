@@ -374,13 +374,22 @@ function Dashboard() {
       setCountdown('');
       return;
     }
+    // Counts ticks spent at zero. `next_reset_utc` on the backend is a fixed
+    // 4:00 AM IST boundary, so if the client clock reaches zero slightly
+    // ahead of the server (routine clock/network skew), the re-fetch below
+    // can come back bit-for-bit identical (`remaining: 0`, same `resetAt`).
+    // Identical values mean this effect's deps won't change, so it won't
+    // re-run on its own — instead of relying on that, we keep this interval
+    // alive and keep polling every few seconds until the server actually
+    // crosses the boundary and returns fresh data (at which point the deps
+    // genuinely change and this effect reruns, clearing the interval below).
+    let zeroPolls = 0;
     function tick() {
       const msLeft = new Date(limitStatus.resetAt).getTime() - Date.now();
       if (msLeft <= 0) {
-        clearInterval(countdownInterval.current);
-        // The server's actual reset may lag a few seconds behind the client
-        // clock — re-check rather than assuming we're unblocked.
-        fetchLimitStatus();
+        setCountdown('00:00:00');
+        if (zeroPolls % 3 === 0) fetchLimitStatus();
+        zeroPolls++;
         return;
       }
       const totalSeconds = Math.floor(msLeft / 1000);
