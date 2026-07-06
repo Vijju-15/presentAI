@@ -140,6 +140,17 @@ CREATE TABLE IF NOT EXISTS viva_questions (
   UNIQUE (session_id, persona)
 );
 
+-- ── Table: feedback ───────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS feedback (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  name       TEXT NOT NULL,
+  email      TEXT NOT NULL,
+  rating     INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  message    TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- ============================================================
 -- Row Level Security
 -- ============================================================
@@ -153,6 +164,7 @@ ALTER TABLE slide_transcripts   ENABLE ROW LEVEL SECURITY;
 ALTER TABLE evaluations         ENABLE ROW LEVEL SECURITY;
 ALTER TABLE recommendations     ENABLE ROW LEVEL SECURITY;
 ALTER TABLE viva_questions      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE feedback            ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "profiles_own" ON profiles;
 CREATE POLICY "profiles_own" ON profiles
@@ -193,3 +205,7 @@ CREATE POLICY "recommendations_via_session" ON recommendations
 DROP POLICY IF EXISTS "viva_via_session" ON viva_questions;
 CREATE POLICY "viva_via_session" ON viva_questions
   FOR ALL USING (session_id IN (SELECT id FROM sessions WHERE user_id = auth.uid()));
+
+DROP POLICY IF EXISTS "feedback_own" ON feedback;
+CREATE POLICY "feedback_own" ON feedback
+  FOR ALL USING (user_id = auth.uid());

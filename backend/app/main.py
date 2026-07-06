@@ -26,7 +26,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.services.filter import preload_model
 from app.llm.observability import init_observability
-from app.api import upload, sessions, recording, evaluation, viva
+from app.api import upload, sessions, recording, evaluation, viva, feedback
 from app.api import passthrough
 
 
@@ -87,6 +87,7 @@ app.include_router(sessions.router,        prefix="/api/sessions",        tags=[
 app.include_router(recording.router,       prefix="/api/recording",       tags=["recording"])
 app.include_router(evaluation.router,      prefix="/api/evaluation",      tags=["evaluation"])
 app.include_router(viva.router,            prefix="/api/viva",            tags=["viva"])
+app.include_router(feedback.router,        prefix="/api/feedback",        tags=["feedback"])
 
 # LiteLLM pass-through endpoints — model inspection, cost tracking, health
 app.include_router(passthrough.router,     prefix="/api/llm",             tags=["llm"])
