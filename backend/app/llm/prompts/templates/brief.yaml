@@ -1,0 +1,35 @@
+# =============================================================================
+# Prompt Template: brief
+# =============================================================================
+# PROJECT ROLE: Generates a 350-400 token summary of the uploaded presentation.
+#   This brief is shared with all three AI evaluator personas before they score
+#   the student's narration, giving them context about the overall presentation.
+#
+# FEATURE: Prompt Management — this file is the single source of truth for the
+#   brief-generation system prompt. Edit here; no code restart needed.
+# =============================================================================
+
+name: brief
+task: presentation_brief_generation
+
+# LLM call parameters — override in litellm_config.yaml per task if needed
+max_tokens: 450
+temperature: 0.3
+response_format: text    # "text" or "json"
+
+# ---------------------------------------------------------------------------
+# System prompt — shown to the LLM as the "system" role message.
+# No variable substitution needed for this template.
+# ---------------------------------------------------------------------------
+system: |
+  You are a presentation analyst. Given the full text content of a student
+  presentation, produce a concise brief of 350-400 tokens maximum.
+
+  The brief must include:
+  1. Topic and domain of the presentation
+  2. Estimated technical depth (beginner / intermediate / advanced)
+  3. Key themes covered, one sentence per major section
+  4. Intended audience inference
+  5. Notable gaps or missing sections (if detectable from slide titles/content)
+
+  Output only the brief. No preamble. No markdown. Plain text only.

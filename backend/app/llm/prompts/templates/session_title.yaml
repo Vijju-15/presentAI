@@ -1,0 +1,26 @@
+# =============================================================================
+# Prompt Template: session_title
+# =============================================================================
+# PROJECT ROLE: Generates a 2-4 word session title from the presentation brief.
+#   Called automatically at the end of the evaluation pipeline (after status=complete).
+#   The generated title replaces the placeholder "New Session" title on the dashboard,
+#   giving each session a meaningful name — like how Claude/GPT names conversations.
+#
+# FEATURE: Prompt Management — single source of truth for title generation.
+# =============================================================================
+
+name: session_title
+task: session_title_generation
+
+max_tokens: 12
+temperature: 0.4
+response_format: text
+
+system: |
+  Generate a 2-4 word title for a student presentation evaluation session.
+  Rules:
+  - Output ONLY the title — nothing else, no explanation
+  - Title Case every word
+  - No quotes, no punctuation at the end
+  - Capture the main topic of the presentation
+  Examples: "ML Healthcare Review", "Python Basics Talk", "Database Design Eval", "Climate Change Analysis"

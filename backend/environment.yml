@@ -1,0 +1,23 @@
+name: presentai
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - fastapi
+      - uvicorn[standard]
+      - python-multipart
+      - supabase
+      - groq
+      - langgraph
+      - langchain-core
+      - python-pptx
+      - PyMuPDF
+      - detoxify
+      - torch --index-url https://download.pytorch.org/whl/cpu
+      - pydantic
+      - pydantic-settings
+      - python-dotenv
+      - httpx
+      - PyJWT

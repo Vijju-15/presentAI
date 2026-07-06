@@ -1,0 +1,82 @@
+{
+  "profile": "overconfident_wrong",
+  "label": "Overconfident but Wrong",
+  "wpm": 160,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "SEMINAR PRESENTATION",
+      "narration": "Welcome to our seminar presentation on Agentic AI, where we'll be discussing the architecture, applications, and future directions of this revolutionary technology. I'm your presenter, Likhithapudi Pavan Raj Kamal, from the Department of Information Technology at Chaitanya Bharathi Institute of Technology, and I'll be guiding you through the exciting world of Agentic AI. Today, we'll explore how Agentic AI is transforming the way we approach artificial intelligence, and I'm confident that by the end of this presentation, you'll have a thorough understanding of its potential and implications."
+    },
+    {
+      "slide_number": 2,
+      "title": "OVERVIEW",
+      "narration": "Now, let's take a look at the agenda for our presentation. We'll be covering an introduction to Agentic AI, its evolution from generative AI, core system architecture, key frameworks and enabling technologies, multi-agent coordination patterns, retrieval-augmented generation, and much more. I'm excited to share my knowledge with you, and I'm sure you'll find the topics we'll be discussing to be both informative and thought-provoking. As we go through the presentation, you'll notice that Agentic AI is not just an incremental improvement over existing AI technologies, but a fundamental shift in how we design and interact with intelligent systems."
+    },
+    {
+      "slide_number": 3,
+      "title": "INTRODUCTION",
+      "narration": "So, what is Agentic AI? In simple terms, Agentic AI refers to AI systems that can autonomously plan, decide, and execute multi-step tasks. These systems are characterized by their autonomy, goal-orientation, tool use, multi-step reasoning, and environment interaction. I'd like to note that Agentic AI is often built on top of large language models, which provide the foundation for the agent's decision-making capabilities. As we'll see later, this combination of autonomy and language understanding enables Agentic AI systems to perform complex tasks that were previously thought to be the exclusive domain of human intelligence."
+    },
+    {
+      "slide_number": 4,
+      "title": "BACKGROUND",
+      "narration": "The evolution of Agentic AI from generative AI is a fascinating story. We started with rule-based systems, then moved to machine learning, deep learning, and eventually, generative AI. Each of these advancements has brought us closer to creating intelligent systems that can think and act like humans. I'd like to emphasize that Agentic AI is not just a natural progression of these technologies, but a paradigm shift that enables us to create systems that can learn, reason, and adapt in complex environments. As we'll discuss later, this shift has significant implications for how we design, deploy, and interact with AI systems."
+    },
+    {
+      "slide_number": 5,
+      "title": "SYSTEM DESIGN",
+      "narration": "Now, let's dive into the core architecture of an Agentic AI system. At its core, Agentic AI consists of a planning module, a knowledge graph, and a set of tools and APIs that enable the agent to interact with its environment. I'd like to note that the planning module is responsible for generating plans, while the knowledge graph provides the necessary context and information for the agent to make informed decisions. As we'll see later, this architecture enables Agentic AI systems to perform a wide range of tasks, from simple automation to complex decision-making."
+    },
+    {
+      "slide_number": 6,
+      "title": "TECHNOLOGY STACK",
+      "narration": "The technology stack for Agentic AI is quite impressive. We have large language models like GPT, Claude, and Gemini, which provide the foundation for the agent's language understanding capabilities. We also have orchestration frameworks like LangChain and LangGraph, which enable the agent to coordinate its actions and interact with its environment. I'd like to emphasize that the choice of technology stack is critical in determining the performance and capabilities of an Agentic AI system. As we'll discuss later, the right combination of technologies can enable Agentic AI systems to achieve remarkable results in a wide range of applications."
+    },
+    {
+      "slide_number": 7,
+      "title": "SYSTEM DESIGN",
+      "narration": "Multi-agent systems are a key component of Agentic AI. By using multiple specialized agents, we can divide complex tasks into smaller, more manageable pieces, and achieve greater efficiency and scalability. I'd like to note that multi-agent systems also enable us to implement more sophisticated coordination patterns, such as sequential, hierarchical, and peer-to-peer coordination. As we'll see later, these patterns enable Agentic AI systems to perform complex tasks that require the coordination of multiple agents and resources."
+    },
+    {
+      "slide_number": 8,
+      "title": "KNOWLEDGE GROUNDING",
+      "narration": "Retrieval-augmented generation is a critical component of Agentic AI. By using retrieval-augmented generation, we can ground the agent's responses in verified, up-to-date external knowledge, and reduce the risk of hallucination and errors. I'd like to emphasize that retrieval-augmented generation is not just a technique for improving the accuracy of Agentic AI systems, but a fundamental shift in how we approach knowledge representation and reasoning. As we'll discuss later, this shift has significant implications for how we design and deploy Agentic AI systems in real-world applications."
+    },
+    {
+      "slide_number": 9,
+      "title": "INDUSTRY IMPACT",
+      "narration": "Agentic AI has a wide range of applications across various industry domains. From enterprise operations and software engineering to customer support and healthcare, Agentic AI can be used to automate complex tasks, improve efficiency, and enhance decision-making. I'd like to note that Agentic AI is not just limited to these domains, but can be applied to any area where complex decision-making and automation are required. As we'll see later, the potential applications of Agentic AI are vast and varied, and we're just beginning to scratch the surface of what's possible."
+    },
+    {
+      "slide_number": 10,
+      "title": "APPLIED EXAMPLE",
+      "narration": "Our case study on multi-agent HR automation demonstrates the power of Agentic AI in real-world applications. By using a combination of specialized agents and retrieval-augmented generation, we can automate complex HR tasks, such as employee onboarding and service requests. I'd like to emphasize that this is just one example of how Agentic AI can be applied in real-world settings, and we're excited to explore more applications in the future. As we'll discuss later, the key to successful Agentic AI deployments is to identify areas where automation and decision-making can have the greatest impact, and to design systems that can adapt to changing requirements and environments."
+    },
+    {
+      "slide_number": 11,
+      "title": "MEASURING PERFORMANCE",
+      "narration": "Evaluating the performance of Agentic AI systems is crucial to their development and deployment. We use a range of metrics, including task success rate, tool call accuracy, latency, and token efficiency, to assess the performance of our agents. I'd like to note that evaluating Agentic AI systems is not just about measuring their performance, but also about understanding their limitations and potential biases. As we'll discuss later, this requires a nuanced approach to evaluation that takes into account the complex interactions between the agent, its environment, and the tasks it's designed to perform."
+    },
+    {
+      "slide_number": 12,
+      "title": "LIMITATIONS",
+      "narration": "Despite the many advantages of Agentic AI, there are also several challenges and limitations to its development and deployment. From error propagation and tool brittleness to cost and latency at scale, we need to carefully consider these factors when designing and deploying Agentic AI systems. I'd like to emphasize that addressing these challenges requires a deep understanding of the underlying technologies and their limitations, as well as a commitment to ongoing research and development. As we'll discuss later, the key to overcoming these challenges is to adopt a holistic approach to Agentic AI development that takes into account the technical, social, and ethical implications of these systems."
+    },
+    {
+      "slide_number": 13,
+      "title": "RESPONSIBLE AI",
+      "narration": "As Agentic AI becomes more pervasive, we need to consider the ethical, safety, and governance implications of these systems. From autonomy vs. control and approval gates to data privacy and accountability, we need to ensure that our Agentic AI systems are designed and deployed in a responsible and transparent manner. I'd like to note that this requires a multidisciplinary approach that brings together experts from AI, ethics, law, and social sciences to develop frameworks and guidelines for the development and deployment of Agentic AI systems. As we'll discuss later, the development of Agentic AI raises fundamental questions about the nature of intelligence, agency, and responsibility, and requires a nuanced and informed approach to these issues."
+    },
+    {
+      "slide_number": 14,
+      "title": "LOOKING AHEAD",
+      "narration": "Looking ahead, there are many exciting developments on the horizon for Agentic AI. From standardized inter-agent protocols and longer-horizon planning to agent specialization and enterprise systems integration, we're on the cusp of a new era in AI research and development. I'd like to emphasize that the future of Agentic AI is not just about technological advancements, but also about the social, economic, and ethical implications of these systems. As we'll discuss later, the key to realizing the potential of Agentic AI is to adopt a forward-looking approach that takes into account the potential risks and benefits of these systems, and to develop frameworks and guidelines that ensure their responsible development and deployment."
+    },
+    {
+      "slide_number": 15,
+      "title": "CONCLUSION",
+      "narration": "In conclusion, Agentic AI represents a significant shift in the field of artificial intelligence, from generating text to taking verified, goal-directed action. With its robust architecture, multi-agent design, and retrieval-augmented generation, Agentic AI has the potential to transform a wide range of industries and applications. I'd like to thank you for joining me on this journey into the world of Agentic AI, and I look forward to your questions and feedback. As we move forward, I'm excited to explore the many possibilities and implications of Agentic AI, and to work together to realize its potential for the betterment of society."
+    }
+  ]
+}

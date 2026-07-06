@@ -1,0 +1,82 @@
+{
+  "profile": "underconfident_expert",
+  "label": "Underconfident + Expert",
+  "wpm": 120,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "SEMINAR PRESENTATION",
+      "narration": "Um, welcome to my seminar presentation on Agentic AI, I think it's, uh, really interesting, and, sort of, I'll be talking about the architecture, applications, and, you know, the road ahead, I guess. My name is, uh, Likhithapudi Pavan Raj Kamal, and I'm from the Department of Information Technology at, um, Chaitanya Bharathi Institute of Technology, or CBIT, in Hyderabad."
+    },
+    {
+      "slide_number": 2,
+      "title": "OVERVIEW",
+      "narration": "Okay, so, this is the overview of my presentation, I think. We'll be covering, um, introduction to Agentic AI, and then, maybe, the evolution from generative to Agentic AI, and, sort of, the core system architecture, and, uh, key frameworks and enabling technologies, and, you know, a lot of other topics, including, um, applications and challenges, I'm not totally sure but, I hope it'll be, you know, informative."
+    },
+    {
+      "slide_number": 3,
+      "title": "INTRODUCTION",
+      "narration": "So, what is Agentic AI, exactly? Um, I think it refers to AI systems that can, you know, autonomously plan, decide, and execute multi-step tasks, which is, sort of, a big deal, I guess. These systems have, uh, core characteristics like autonomy, goal-orientation, tool use, and, you know, multi-step reasoning, which, maybe, sets them apart from other AI systems."
+    },
+    {
+      "slide_number": 4,
+      "title": "BACKGROUND",
+      "narration": "This slide is about the background, I think, and, um, the evolution from generative AI to Agentic AI. So, we've had, you know, rule-based systems, and then machine learning, and, uh, deep learning, and, sort of, generative AI, and now, Agentic AI, which is, maybe, the next step, I'm not totally sure but, it seems like a, you know, natural progression."
+    },
+    {
+      "slide_number": 5,
+      "title": "SYSTEM DESIGN",
+      "narration": "Um, this slide is about the system design, I guess, and, uh, the core architecture of an Agentic AI system, which is, sort of, the foundation of, you know, everything we're talking about, I think. I'm not going to, uh, go into too much detail, but, maybe, it's, you know, worth noting that, um, the architecture is, sort of, crucial to the functionality of these systems."
+    },
+    {
+      "slide_number": 6,
+      "title": "TECHNOLOGY STACK",
+      "narration": "Okay, so, this slide is about the technology stack, I think, and, um, the key enabling technologies and frameworks, which are, sort of, the building blocks of Agentic AI, I guess. We've got, uh, large language models, and, you know, orchestration frameworks, and, sort of, agent communication protocols, and, maybe, a lot of other things, I'm not totally sure but, it's, you know, all pretty interesting."
+    },
+    {
+      "slide_number": 7,
+      "title": "SYSTEM DESIGN",
+      "narration": "Um, this slide is about multi-agent systems, I think, and, uh, coordination patterns, which are, sort of, essential to, you know, complex tasks, I guess. We've got, uh, specialized agents, and, you know, coordination patterns like sequential, hierarchical, and, sort of, peer-to-peer, which, maybe, allow for, you know, more efficient and effective task completion."
+    },
+    {
+      "slide_number": 8,
+      "title": "KNOWLEDGE GROUNDING",
+      "narration": "So, this slide is about knowledge grounding, I think, and, um, retrieval-augmented generation in Agentic workflows, which is, sort of, a way to, you know, ground responses in verified, up-to-date external knowledge, I guess. It's, maybe, a bit complicated, but, um, the basic idea is, you know, to reduce hallucination and, uh, improve the accuracy of, you know, generated text."
+    },
+    {
+      "slide_number": 9,
+      "title": "INDUSTRY IMPACT",
+      "narration": "Okay, so, this slide is about industry impact, I think, and, um, applications across industry domains, which is, sort of, where Agentic AI, you know, gets really interesting, I guess. We've got, uh, enterprise operations, and, you know, software engineering, and, sort of, customer support, and, maybe, a lot of other areas where, you know, Agentic AI can be applied."
+    },
+    {
+      "slide_number": 10,
+      "title": "APPLIED EXAMPLE",
+      "narration": "Um, this slide is about a case study, I think, and, uh, a multi-agent HR automation platform, which is, sort of, a real-world example of, you know, Agentic AI in action, I guess. It's, maybe, a bit, you know, specific, but, um, it illustrates, you know, the potential of Agentic AI, I think."
+    },
+    {
+      "slide_number": 11,
+      "title": "MEASURING PERFORMANCE",
+      "narration": "So, this slide is about measuring performance, I think, and, um, evaluation metrics for Agentic systems, which is, sort of, essential to, you know, understanding how well these systems are working, I guess. We've got, uh, task-level metrics, and, you know, quality and grounding metrics, and, sort of, trade-off reporting, which, maybe, helps us, you know, compare and contrast different systems."
+    },
+    {
+      "slide_number": 12,
+      "title": "LIMITATIONS",
+      "narration": "Um, this slide is about limitations, I think, and, uh, challenges and limitations of Agentic AI, which is, sort of, the, you know, not-so-good stuff, I guess. We've got, uh, error propagation, and, you know, tool and API brittleness, and, sort of, cost and latency at scale, which, maybe, are, you know, some of the things we need to, uh, work on."
+    },
+    {
+      "slide_number": 13,
+      "title": "RESPONSIBLE AI",
+      "narration": "Okay, so, this slide is about responsible AI, I think, and, um, ethical, safety, and governance considerations, which is, sort of, the, you know, responsible side of Agentic AI, I guess. We've got, uh, autonomy vs. control, and, you know, approval gates, and, sort of, data privacy, and, maybe, a lot of other things we need to, you know, think about."
+    },
+    {
+      "slide_number": 14,
+      "title": "LOOKING AHEAD",
+      "narration": "Um, this slide is about future directions, I think, and, uh, where Agentic AI is, you know, headed, I guess. We've got, uh, standardized inter-agent protocols, and, you know, longer-horizon planning, and, sort of, agent specialization, and, maybe, a lot of other things that, you know, could be, uh, interesting to explore."
+    },
+    {
+      "slide_number": 15,
+      "title": "CONCLUSION",
+      "narration": "So, this is the conclusion, I think, and, um, the key takeaways, which is, sort of, the, you know, final thoughts, I guess. Agentic AI is, maybe, a, you know, big deal, and, uh, it's, you know, changing the way we, uh, think about AI, I think. Thanks for, you know, listening, and, um, I hope you, you know, found it informative, I guess."
+    }
+  ]
+}

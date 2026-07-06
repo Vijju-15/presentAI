@@ -1,0 +1,82 @@
+{
+  "profile": "slide_reader",
+  "label": "Slide Reader",
+  "wpm": 130,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "SEMINAR PRESENTATION",
+      "narration": "This is a seminar presentation on Agentic AI, Architecture, Applications, and the Road Ahead, by Likhithapudi Pavan Raj Kamal from the Department of Information Technology at Chaitanya Bharathi Institute of Technology, Hyderabad."
+    },
+    {
+      "slide_number": 2,
+      "title": "OVERVIEW",
+      "narration": "The agenda includes introduction to Agentic AI, evolution from generative to Agentic AI, core system architecture, key frameworks and enabling technologies, multi-agent coordination patterns, retrieval-augmented generation in Agentic workflows, applications across industry domains, case study on multi-agent HR automation, evaluation metrics for Agentic systems, challenges and limitations, ethical, safety, and governance considerations, future directions, conclusion, and key takeaways."
+    },
+    {
+      "slide_number": 3,
+      "title": "INTRODUCTION",
+      "narration": "Agentic AI refers to AI systems that can autonomously plan, decide, and execute multi-step tasks, with core characteristics including autonomy, goal-orientation, tool use, multi-step reasoning, and environment interaction."
+    },
+    {
+      "slide_number": 4,
+      "title": "BACKGROUND",
+      "narration": "The evolution from generative AI to Agentic AI involves the progression from rule-based systems to machine learning, deep learning, generative AI, and Agentic AI, with changes in long-context windows, chain-of-thought reasoning, native tool-calling, and orchestration frameworks."
+    },
+    {
+      "slide_number": 5,
+      "title": "SYSTEM DESIGN",
+      "narration": "This slide discusses the core architecture of an Agentic AI system."
+    },
+    {
+      "slide_number": 6,
+      "title": "TECHNOLOGY STACK",
+      "narration": "Key enabling technologies and frameworks for Agentic AI include large language models, orchestration frameworks, agent communication protocols, multi-agent frameworks, vector databases, and messaging and streams, which form a complete agentic stack."
+    },
+    {
+      "slide_number": 7,
+      "title": "SYSTEM DESIGN",
+      "narration": "Multi-agent systems and coordination patterns are used in Agentic AI, with specialized agents focusing on narrow responsibilities, and coordination patterns including sequential, hierarchical, peer-to-peer, and blackboard models."
+    },
+    {
+      "slide_number": 8,
+      "title": "KNOWLEDGE GROUNDING",
+      "narration": "Retrieval-augmented generation in Agentic workflows grounds responses in verified, up-to-date external knowledge, reduces hallucination, and avoids costly retraining, using a pipeline of query, retriever, vector store, re-ranking, context injection, and generation."
+    },
+    {
+      "slide_number": 9,
+      "title": "INDUSTRY IMPACT",
+      "narration": "Agentic AI has applications across industry domains, including enterprise operations, software engineering, customer support, healthcare, finance, education, research, and retail and e-commerce."
+    },
+    {
+      "slide_number": 10,
+      "title": "APPLIED EXAMPLE",
+      "narration": "The case study on multi-agent HR automation platform applies the Agentic AI architecture to a real organizational workflow, with specialized agent roles including liaison, orchestrator, guide, provisioning, and scheduler agents."
+    },
+    {
+      "slide_number": 11,
+      "title": "MEASURING PERFORMANCE",
+      "narration": "Evaluation metrics for Agentic systems include task-level metrics such as task success rate, tool call accuracy, latency, and token efficiency, as well as quality and grounding metrics such as RAGAS faithfulness, context relevance, human-in-the-loop review, and trade-off reporting."
+    },
+    {
+      "slide_number": 12,
+      "title": "LIMITATIONS",
+      "narration": "Challenges and limitations of Agentic AI include error propagation, tool and API brittleness, cost and latency at scale, lack of standardized benchmarks, security exposure, and limited explainability."
+    },
+    {
+      "slide_number": 13,
+      "title": "RESPONSIBLE AI",
+      "narration": "Ethical, safety, and governance considerations for Agentic AI include autonomy vs. control, approval gates, data privacy, accountability, regulatory alignment, and transparency."
+    },
+    {
+      "slide_number": 14,
+      "title": "LOOKING AHEAD",
+      "narration": "Future directions for Agentic AI include standardized inter-agent protocols, longer-horizon planning, agent specialization, enterprise systems integration, self-correcting agents, and stronger certification standards."
+    },
+    {
+      "slide_number": 15,
+      "title": "CONCLUSION",
+      "narration": "Key takeaways from the seminar include the shift from generating text to taking verified, goal-directed action, the importance of robust architecture, multi-agent design, and RAG grounding, as well as the need for rigorous evaluation, human oversight, and governance."
+    }
+  ]
+}

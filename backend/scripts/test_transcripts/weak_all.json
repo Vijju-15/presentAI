@@ -1,0 +1,82 @@
+{
+  "profile": "weak_all",
+  "label": "Weak (grammar + no knowledge)",
+  "wpm": 110,
+  "slides": [
+    {
+      "slide_number": 1,
+      "title": "SEMINAR PRESENTATION",
+      "narration": "So, like, this is seminar presentation, yeah, about Agentic AI, and, uh, it's from, you know, Department of Information Technology, and, like, Chaitanya Bharathi Institute of Technology, okay?"
+    },
+    {
+      "slide_number": 2,
+      "title": "OVERVIEW",
+      "narration": "Overview, basically, it's like, agenda, you know, what we gonna talk about, and, uh, it's got lots of points, like, introduction, evolution, core system, and, like, applications, and stuff, yeah?"
+    },
+    {
+      "slide_number": 3,
+      "title": "INTRODUCTION",
+      "narration": "Introduction to Agentic AI, it's like, what is it, you know, and, uh, it's about AI systems that can, like, plan and decide, and, yeah, execute tasks, and, like, it's got core characteristics, autonomy, goal-orientation, and, uh, tool use, yeah?"
+    },
+    {
+      "slide_number": 4,
+      "title": "BACKGROUND",
+      "narration": "Background, evolution, from, like, generative AI to Agentic AI, and, uh, it's about, you know, how it changed, and, like, what's new, and, yeah, it's got rule-based systems, machine learning, and, like, deep learning, okay?"
+    },
+    {
+      "slide_number": 5,
+      "title": "SYSTEM DESIGN",
+      "narration": "System design, core architecture, and, like, it's about, you know, how Agentic AI systems are built, and, uh, it's got, like, lots of components, but, yeah, I don't really understand, okay?"
+    },
+    {
+      "slide_number": 6,
+      "title": "TECHNOLOGY STACK",
+      "narration": "Technology stack, key enabling technologies, and, like, frameworks, and, uh, it's about, you know, what's used to build Agentic AI, and, yeah, it's got large language models, orchestration frameworks, and, like, agent communication, okay?"
+    },
+    {
+      "slide_number": 7,
+      "title": "SYSTEM DESIGN",
+      "narration": "System design, multi-agent systems, and, like, coordination patterns, and, uh, it's about, you know, how agents work together, and, yeah, it's got sequential, hierarchical, and, like, peer-to-peer patterns, okay?"
+    },
+    {
+      "slide_number": 8,
+      "title": "KNOWLEDGE GROUNDING",
+      "narration": "Knowledge grounding, retrieval-augmented generation, and, like, it's about, you know, how Agentic AI uses knowledge, and, uh, it's got, like, a pipeline, and, yeah, it's important for, like, accuracy, okay?"
+    },
+    {
+      "slide_number": 9,
+      "title": "INDUSTRY IMPACT",
+      "narration": "Industry impact, applications, and, like, it's about, you know, how Agentic AI is used, and, uh, it's got, like, lots of examples, enterprise operations, software engineering, and, yeah, customer support, okay?"
+    },
+    {
+      "slide_number": 10,
+      "title": "APPLIED EXAMPLE",
+      "narration": "Applied example, case study, and, like, it's about, you know, multi-agent HR automation platform, and, uh, it's got, like, specialized agent roles, and, yeah, it's a real example, okay?"
+    },
+    {
+      "slide_number": 11,
+      "title": "MEASURING PERFORMANCE",
+      "narration": "Measuring performance, evaluation metrics, and, like, it's about, you know, how to measure Agentic AI, and, uh, it's got, like, task-level metrics, and, yeah, quality and grounding metrics, okay?"
+    },
+    {
+      "slide_number": 12,
+      "title": "LIMITATIONS",
+      "narration": "Limitations, challenges, and, like, it's about, you know, what's hard about Agentic AI, and, uh, it's got, like, error propagation, tool brittleness, and, yeah, cost and latency, okay?"
+    },
+    {
+      "slide_number": 13,
+      "title": "RESPONSIBLE AI",
+      "narration": "Responsible AI, ethical, safety, and, like, governance considerations, and, uh, it's about, you know, how to make Agentic AI safe, and, yeah, it's got, like, autonomy vs control, and, like, approval gates, okay?"
+    },
+    {
+      "slide_number": 14,
+      "title": "LOOKING AHEAD",
+      "narration": "Looking ahead, future directions, and, like, it's about, you know, what's next for Agentic AI, and, uh, it's got, like, standardized inter-agent protocols, and, yeah, longer-horizon planning, okay?"
+    },
+    {
+      "slide_number": 15,
+      "title": "CONCLUSION",
+      "narration": "Conclusion, key takeaways, and, like, it's about, you know, what we learned, and, uh, it's got, like, Agentic AI is a shift, and, yeah, it's got a robust architecture, and, like, multi-agent design, okay?"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+# =============================================================================
+# PresentAI — LiteLLM Master Configuration
+# =============================================================================
+# This is the SINGLE file you edit to change models, API keys, rate limits,
+# or any LLM-related behavior. No Python code needs to change.
+#
+# How to use:
+#   - Swap a model:     change the value under models.tasks.<task>
+#   - Add an API key:   add it to your .env file AND reference it here with ${VAR}
+#   - Change rate limits: edit rate_limits section below
+#   - Disable cost logging: set cost_tracking.enabled to false
+#   - Edit a prompt:    edit the YAML file in app/llm/prompts/templates/
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# MODEL ROUTING
+# Model names follow LiteLLM's provider/model format.
+# Groq: "groq/<model-name>"
+# Anthropic: "anthropic/<model-name>"
+# OpenAI: "openai/<model-name>"
+# ---------------------------------------------------------------------------
+models:
+  # Per-task model overrides — change one line to swap the model for that task.
+  # Active provider: NVIDIA NIM — Llama 3.3 70B Instruct (benchmark verified)
+  # NVIDIA_API_KEY must be set in backend/.env
+  tasks:
+    brief:                   "openai/meta/llama-3.3-70b-instruct"   # presentation brief generation
+    hod_persona:             "openai/meta/llama-3.3-70b-instruct"   # HOD evaluation
+    class_teacher_persona:   "openai/meta/llama-3.3-70b-instruct"   # class teacher evaluation
+    subject_teacher_persona: "openai/meta/llama-3.3-70b-instruct"   # subject expert evaluation
+    panel_aggregator:        "openai/meta/llama-3.3-70b-instruct"   # panel synthesis
+    viva_questions:          "openai/meta/llama-3.3-70b-instruct"   # viva question generation (per persona)
+    session_title:           "openai/meta/llama-3.3-70b-instruct"   # 2-4 word auto-title after evaluation
+
+  # ── Alternative models (benchmark tested) ─────────────────────────────────
+  # Groq — Llama 3.3 70B Versatile (6K TPM free tier; use for low-volume or dev)
+  #   brief: "groq/llama-3.3-70b-versatile"
+  #
+  # Cerebras — GPT-OSS 120B (fastest inference; set CEREBRAS_API_KEY in .env)
+  #   brief: "cerebras/gpt-oss-120b"
+  #
+  # OpenRouter — GPT-OSS 120B free (works but ~70s/call; dev/testing only)
+  #   brief: "openrouter/openai/gpt-oss-120b:free"
+
+  # Fallback model used when primary model fails or is rate-limited
+  fallback: "groq/llama-3.1-8b-instant"
+
+  # Whisper model for audio transcription (kept as direct Groq call)
+  whisper: "whisper-large-v3"
+
+# ---------------------------------------------------------------------------
+# API KEYS  (values are read from environment variables)
+# Add your keys to backend/.env — they are loaded automatically.
+# Empty/missing keys are ignored gracefully.
+# ---------------------------------------------------------------------------
+api_keys:
+  groq:        "${GROQ_API_KEY}"
+  anthropic:   "${ANTHROPIC_API_KEY}"     # set when you have it: ANTHROPIC_API_KEY=sk-ant-...
+  openai:      "${OPENAI_API_KEY}"        # set when you have it: OPENAI_API_KEY=sk-...
+  nvidia:      "${NVIDIA_API_KEY}"        # NVIDIA NIM — nvapi-...
+  cerebras:    "${CEREBRAS_API_KEY}"      # Cerebras Cloud — csk-...
+  openrouter:  "${OPENROUTER_API_KEY}"    # OpenRouter — sk-or-v1-...
+
+# ---------------------------------------------------------------------------
+# PROVIDER OVERRIDES
+# Per-model api_base and api_key_env for providers that use a custom endpoint.
+# The client reads this to inject extra kwargs into litellm.acompletion().
+# ---------------------------------------------------------------------------
+provider_overrides:
+  "openai/meta/llama-3.3-70b-instruct":
+    api_base:    "https://integrate.api.nvidia.com/v1"
+    api_key_env: "NVIDIA_API_KEY"
+
+# ---------------------------------------------------------------------------
+# RATE LIMITING  (enforced per session_id in-memory)
+# ---------------------------------------------------------------------------
+rate_limits:
+  requests_per_minute: 30     # max LLM calls per session per minute
+  tokens_per_day: 500000      # max total tokens across all sessions per day
+  max_concurrent: 5           # max simultaneous LLM calls
+
+# ---------------------------------------------------------------------------
+# COST TRACKING
+# Each LLM call's cost is calculated via litellm.completion_cost() and
+# appended to the log file as one JSON line per call.
+# ---------------------------------------------------------------------------
+cost_tracking:
+  enabled: true
+  log_file: "logs/llm_costs.jsonl"    # relative to backend/ directory
+
+# ---------------------------------------------------------------------------
+# LLM OBSERVABILITY
+# Every LLM call (success or failure) is logged with model, tokens, latency,
+# task name, session_id, and error info (on failure).
+# ---------------------------------------------------------------------------
+observability:
+  enabled: true
+  log_file: "logs/llm_calls.jsonl"   # relative to backend/ directory
+
+# ---------------------------------------------------------------------------
+# GUARDRAILS
+# Input guardrails fire before sending to LLM.
+# Output guardrails fire after receiving LLM response.
+# ---------------------------------------------------------------------------
+guardrails:
+  max_prompt_length: 80000    # characters: combined system + user prompt max length (fits ~20 slides + narration; well inside Llama 3.3 70B's 128k-token context)
+  detect_injection: true      # block common prompt injection patterns
+  validate_json_output: true  # retry once if JSON is expected but response isn't valid JSON
+
+# ---------------------------------------------------------------------------
+# PROMPT MANAGEMENT
+# System prompts live in YAML template files in the templates/ directory.
+# hot_reload: true means editing a template file takes effect on the NEXT
+# request without restarting the server.
+# ---------------------------------------------------------------------------
+prompts:
+  templates_dir: "app/llm/prompts/templates"   # relative to backend/ directory
+  hot_reload: true

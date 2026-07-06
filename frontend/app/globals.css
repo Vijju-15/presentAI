@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --grad-from: #1A56DB;
+  --grad-to:   #0D9488;
+}
+
+html, body { height: 100%; }
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(26,86,219,0.18), transparent 60%),
+              radial-gradient(900px 500px at 100% 100%, rgba(13,148,136,0.15), transparent 60%),
+              #0B1224;
+  color: #E2E8F0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0F172A; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Brand gradient text */
+.gradient-text {
+  background: linear-gradient(90deg, #60A5FA 0%, #34D399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* Glow rings */
+.glow-brand   { box-shadow: 0 0 0 1px rgba(26,86,219,0.5), 0 0 40px rgba(26,86,219,0.25); }
+.glow-teal    { box-shadow: 0 0 0 1px rgba(13,148,136,0.5), 0 0 40px rgba(13,148,136,0.25); }
+.glow-amber   { box-shadow: 0 0 0 1px rgba(217,119,6,0.5),  0 0 40px rgba(217,119,6,0.25);  }
+
+/* Recording dot */
+.rec-dot {
+  width: 12px; height: 12px; border-radius: 999px;
+  background: #ef4444; box-shadow: 0 0 12px #ef4444;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* Animated gradient border for dropzone drag-active state */
+@keyframes gradientSpin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-border {
+  background-size: 200% 200%;
+  animation: gradientSpin 2s linear infinite;
+}
+
+/* Persona card — reset opacity (was set to 0 for anime.js; Framer Motion handles it now) */
+.persona-card { opacity: 1; }
