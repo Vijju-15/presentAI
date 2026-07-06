@@ -356,12 +356,43 @@ function Dashboard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [user, setUser] = useState(null);
+  const [limitStatus, setLimitStatus] = useState(null); // { used, limit, remaining, resetAt }
+  const [countdown, setCountdown] = useState('');
+  const countdownInterval = useRef(0);
 
   useEffect(() => {
     refresh();
+    fetchLimitStatus();
     const sb = getSupabase();
     sb.auth.getUser().then(({ data }) => setUser(data?.user || null));
   }, []);
+
+  // Live "Resets in HH:MM:SS" countdown once the daily session limit is hit.
+  useEffect(() => {
+    clearInterval(countdownInterval.current);
+    if (!limitStatus || limitStatus.remaining > 0 || !limitStatus.resetAt) {
+      setCountdown('');
+      return;
+    }
+    function tick() {
+      const msLeft = new Date(limitStatus.resetAt).getTime() - Date.now();
+      if (msLeft <= 0) {
+        clearInterval(countdownInterval.current);
+        // The server's actual reset may lag a few seconds behind the client
+        // clock — re-check rather than assuming we're unblocked.
+        fetchLimitStatus();
+        return;
+      }
+      const totalSeconds = Math.floor(msLeft / 1000);
+      const h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+      const m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+      const s = Math.floor(totalSeconds % 60).toString().padStart(2, '0');
+      setCountdown(`${h}:${m}:${s}`);
+    }
+    tick();
+    countdownInterval.current = setInterval(tick, 1000);
+    return () => clearInterval(countdownInterval.current);
+  }, [limitStatus?.remaining, limitStatus?.resetAt]);
 
   async function refresh() {
     try {
@@ -369,6 +400,20 @@ function Dashboard() {
       setSessions(Array.isArray(data) ? data : []);
     } catch (e) {
       setError(e.message);
+    }
+  }
+
+  async function fetchLimitStatus() {
+    try {
+      const data = await apiGet('/api/sessions/limit-status');
+      setLimitStatus({
+        used: data.used,
+        limit: data.limit,
+        remaining: data.remaining,
+        resetAt: data.reset_at,
+      });
+    } catch {
+      // Non-fatal — the dashboard still works without the quota indicator.
     }
   }
 
@@ -382,7 +427,20 @@ function Dashboard() {
       const sess = await apiPost('/api/sessions', { title: placeholder });
       router.push(`/session/${sess.id}/upload`);
     } catch (err) {
-      setError(err.message);
+      if (err.status === 429) {
+        // Race-condition safety net (e.g. two open tabs): the button should
+        // already be disabled by then, but if we still got a 429, fall into
+        // the same disabled/countdown state instead of a generic error.
+        const detail = err.body?.detail || {};
+        setLimitStatus((prev) => ({
+          used: detail.used ?? prev?.used ?? 0,
+          limit: detail.limit ?? prev?.limit ?? 0,
+          remaining: 0,
+          resetAt: detail.reset_at ?? prev?.resetAt ?? null,
+        }));
+      } else {
+        setError(err.message);
+      }
       setBusy(false);
     }
   }
@@ -405,6 +463,7 @@ function Dashboard() {
 
   const completedCount = sessions.filter((s) => s.status === 'complete').length;
   const inProgressCount = sessions.filter((s) => s.status !== 'complete' && s.status !== 'error').length;
+  const limitReached = !!limitStatus && limitStatus.remaining <= 0;
 
   return (
     <main className="min-h-screen relative">
@@ -436,9 +495,14 @@ function Dashboard() {
         <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-5">
           Ready to practice?
         </p>
+        {limitStatus && (
+          <p className="text-slate-500 text-xs mb-3">
+            {limitStatus.used} of {limitStatus.limit} sessions used today
+          </p>
+        )}
         <button
           onClick={handleNewSession}
-          disabled={busy}
+          disabled={busy || limitReached}
           className="group relative px-14 py-5 rounded-2xl font-bold text-lg text-white
                      bg-gradient-to-r from-blue-600 to-teal-500
                      shadow-[0_0_48px_rgba(26,86,219,0.40)]
@@ -448,13 +512,19 @@ function Dashboard() {
         >
           <span className="flex items-center gap-3">
             <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
-            {busy ? 'Starting…' : 'Start New Session'}
+            {busy ? 'Starting…' : limitReached ? 'Daily limit reached' : 'Start New Session'}
           </span>
           <span className="absolute inset-0 rounded-2xl bg-white/0 group-hover:bg-white/5 transition-colors duration-300" />
         </button>
-        <p className="text-slate-500 text-xs mt-4">
-          Upload slides · Record your narration · Get AI-powered feedback
-        </p>
+        {limitReached ? (
+          <p className="text-amber-300 text-xs mt-4 font-mono tracking-wide">
+            Resets in {countdown || '--:--:--'}
+          </p>
+        ) : (
+          <p className="text-slate-500 text-xs mt-4">
+            Upload slides · Record your narration · Get AI-powered feedback
+          </p>
+        )}
       </motion.section>
 
       {/* Sessions section */}

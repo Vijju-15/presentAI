@@ -12,12 +12,22 @@ async function authHeader() {
 
 async function handle(res) {
   if (!res.ok) {
-    let detail = res.statusText;
+    let body = null;
     try {
-      const j = await res.json();
-      detail = j.detail || j.message || JSON.stringify(j);
+      body = await res.json();
     } catch {}
-    throw new Error(`${res.status}: ${detail}`);
+    // `detail` may be a plain string (older handlers) or a structured object
+    // like `{ message, reset_at, limit, used }` (e.g. the 429 daily-limit
+    // response) — either way, reduce it to a sensible string for the message.
+    const detail = body?.detail;
+    const summary =
+      (detail && typeof detail === 'object' ? detail.message : detail) ||
+      body?.message ||
+      (body ? JSON.stringify(body) : res.statusText);
+    const err = new Error(`${res.status}: ${summary}`);
+    err.status = res.status;
+    err.body = body;
+    throw err;
   }
   return res.json();
 }
