@@ -3,6 +3,7 @@ from app.core.deps import get_current_user
 from app.core.supabase_client import get_admin_client
 from app.core.config import settings
 from app.core.daily_window import get_window_bounds
+from app.core.profiles import ensure_profile
 from app.models.schemas import (
     SessionCreate,
     SessionTitleUpdate,
@@ -15,18 +16,10 @@ from app.services.brief import generate_brief
 router = APIRouter()
 
 
-def _ensure_profile(user_id: str, email: str) -> None:
-    """Idempotently create the profile row in case the trigger missed it."""
-    sb = get_admin_client()
-    existing = sb.table("profiles").select("id").eq("id", user_id).execute()
-    if not existing.data:
-        sb.table("profiles").insert({"id": user_id, "email": email}).execute()
-
-
 @router.post("")
 async def create_session(payload: SessionCreate, user=Depends(get_current_user)):
     sb = get_admin_client()
-    _ensure_profile(user.id, user.email or "")
+    ensure_profile(user.id, user.email or "")
 
     # daily session limit — anchored to 4:00 AM IST, not a rolling 24h window
     window_start_utc, next_reset_utc = get_window_bounds()

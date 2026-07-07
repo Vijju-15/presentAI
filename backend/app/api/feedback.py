@@ -13,6 +13,7 @@ it just mirrors create_session's insert + error-handling pattern.
 from fastapi import APIRouter, Depends, HTTPException
 from app.core.deps import get_current_user
 from app.core.supabase_client import get_admin_client
+from app.core.profiles import ensure_profile
 from app.models.schemas import FeedbackCreate
 
 router = APIRouter()
@@ -21,6 +22,7 @@ router = APIRouter()
 @router.post("")
 async def create_feedback(payload: FeedbackCreate, user=Depends(get_current_user)):
     sb = get_admin_client()
+    ensure_profile(user.id, user.email or "")
     resp = (
         sb.table("feedback")
         .insert(
