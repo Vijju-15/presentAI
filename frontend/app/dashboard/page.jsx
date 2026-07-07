@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles, LogOut, FileBarChart2, Clock, CheckCircle2,
   AlertCircle, Edit2, Check, X, Plus, ChevronRight,
-  LayoutGrid, TrendingUp, Activity, Trash2, AlertTriangle,
+  LayoutGrid, TrendingUp, Activity, Trash2, AlertTriangle, Lightbulb,
 } from 'lucide-react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { getSupabase } from '@/lib/supabaseClient';
@@ -484,6 +484,14 @@ function Dashboard() {
         </Link>
         <div className="flex items-center gap-4">
           <span className="text-sm text-slate-400 hidden md:block">{user?.email}</span>
+          <Link
+            href="/feedback"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30
+                       text-amber-300 text-sm font-medium hover:bg-amber-500/25 hover:text-amber-200
+                       transition-all duration-200"
+          >
+            <Lightbulb className="w-4 h-4" /> Suggest a Feature
+          </Link>
           <button
             onClick={signOut}
             className="text-slate-300 hover:text-white text-sm flex items-center gap-1.5 px-3 py-1.5
