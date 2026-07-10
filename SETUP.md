@@ -24,8 +24,6 @@ Already created as `presentai` (Python 3.11) with every dep installed. To re-cre
 conda create -n presentai python=3.11 -y
 conda activate presentai
 pip install -r backend\requirements.txt
-pip install --upgrade torch --index-url https://download.pytorch.org/whl/cpu
-python -c "from detoxify import Detoxify; Detoxify('original')"  # pre-caches the BERT model
 ```
 
 ## 3. Frontend dependencies
@@ -66,6 +64,5 @@ Open http://localhost:3000.
 ## Common issues
 
 - **`model_decommissioned` from Groq** — verify `backend\.env` has `GROQ_LLM_MODEL=llama-3.3-70b-versatile`.
-- **Detoxify is slow on first request** — the model preloads in FastAPI's startup lifespan. First app start takes 3-5s extra.
 - **Mic permission denied in Chrome** — site settings → microphone → allow for `localhost`.
 - **RLS error inserting rows from backend** — backend uses `SUPABASE_SERVICE_KEY` which bypasses RLS. If you see RLS errors, the wrong key is in `.env`.

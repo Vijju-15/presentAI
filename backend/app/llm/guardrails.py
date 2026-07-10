@@ -12,8 +12,8 @@ Project role: Acts as a safety layer around every LLM call. Input guardrails
   gets a useful error rather than cryptic downstream failures.
 
 Note on scope: User-provided text (custom persona instructions) is already
-  filtered for toxicity by services/filter.py (Detoxify BERT) before reaching
-  this layer. Guardrails here operate at the LLM-layer level.
+  filtered by services/filter.py (regex blocklist) before reaching this
+  layer. Guardrails here operate at the LLM-layer level.
 
 LiteLLM feature covered: Guardrails
 """

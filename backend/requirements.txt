@@ -9,8 +9,6 @@ langgraph
 langchain-core
 python-pptx
 PyMuPDF
-detoxify
-torch
 pydantic
 pydantic-settings
 python-dotenv

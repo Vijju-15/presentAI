@@ -5,15 +5,14 @@ FastAPI application entry point — creates the app, registers middleware,
 mounts all API routers, and runs startup/shutdown lifecycle hooks.
 
 Project role: The server's boot sequence. Everything that needs to be
-  initialised once at startup (Detoxify model, LiteLLM observability callbacks,
-  log directories) is done here in the lifespan context manager.
+  initialised once at startup (LiteLLM observability callbacks, log
+  directories) is done here in the lifespan context manager.
 
 LiteLLM integration: The startup sequence now:
-  1. Preloads the Detoxify model (existing)
-  2. Registers LiteLLM observability callbacks so every acompletion() call
+  1. Registers LiteLLM observability callbacks so every acompletion() call
      is automatically logged to logs/llm_calls.jsonl
-  3. Registers the /api/llm passthrough router for model inspection and testing
-  4. Creates the logs/ directory if it doesn't exist
+  2. Registers the /api/llm passthrough router for model inspection and testing
+  3. Creates the logs/ directory if it doesn't exist
 """
 
 import os
@@ -24,7 +23,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.services.filter import preload_model
 from app.llm.observability import init_observability
 from app.api import upload, sessions, recording, evaluation, viva, feedback
 from app.api import passthrough
@@ -38,18 +36,12 @@ async def lifespan(app: FastAPI):
 
     Startup sequence:
       1. Create logs/ directory for LLM call logs and cost logs
-      2. Preload Detoxify BERT model (avoids ~3s delay on first request)
-      3. Register LiteLLM observability callbacks (on_success, on_failure)
+      2. Register LiteLLM observability callbacks (on_success, on_failure)
     """
     # Step 1: Ensure logs directory exists
     Path("logs").mkdir(exist_ok=True)
 
-    # Step 2: Preload Detoxify so the first user request doesn't pay the ~3s load cost
-    print("[startup] Preloading Detoxify model...")
-    preload_model()
-    print("[startup] Detoxify ready.")
-
-    # Step 3: Register LiteLLM success/failure callbacks for observability.
+    # Step 2: Register LiteLLM success/failure callbacks for observability.
     # After this, every litellm.acompletion() call automatically triggers
     # on_success() or on_failure() in app/llm/observability.py.
     print("[startup] Registering LiteLLM observability callbacks...")
