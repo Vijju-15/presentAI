@@ -13,15 +13,24 @@ CREATE TABLE IF NOT EXISTS profiles (
 );
 
 -- Auto-create profile on signup
+--
+-- SET search_path = '' + fully-qualified public.profiles: without this,
+-- Postgres resolves the unqualified "profiles" using the CALLING session's
+-- search_path, not the function owner's. supabase_auth_admin (the role
+-- GoTrue uses to fire this trigger) has search_path=auth (no "public"), so
+-- an unqualified reference fails signup entirely with "relation profiles
+-- does not exist" -> surfaced to the client as "Database error saving new
+-- user". Pinning search_path also closes the usual SECURITY DEFINER
+-- search-path-injection risk.
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO profiles (id, email)
+  INSERT INTO public.profiles (id, email)
   VALUES (NEW.id, NEW.email)
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = '';
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
