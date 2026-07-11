@@ -59,7 +59,7 @@ async def upload_file(
     if len(slides) > settings.MAX_SLIDES:
         raise HTTPException(400, f"Presentation has {len(slides)} slides — limit is {settings.MAX_SLIDES}")
 
-    # 3) Render slide images (PDF: in-process; PPTX: PowerPoint COM)
+    # 3) Render slide images (PDF: in-process; PPTX: via LibreOffice headless)
     #    Failure here is non-fatal — slides still work, just text-only on the present page.
     image_paths: list[str | None] = [None] * len(slides)
     try:

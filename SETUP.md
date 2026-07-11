@@ -26,6 +26,8 @@ conda activate presentai
 pip install -r backend\requirements.txt
 ```
 
+PPTX slide-image rendering (`app/services/render.py`) shells out to LibreOffice (`soffice`) — same as the deployed Dockerfile — rather than driving Windows PowerPoint via COM. Install [LibreOffice](https://www.libreoffice.org/download/download/) locally and make sure `soffice` is on `PATH`, or slide uploads will still work but fall back to text-only (no rendered images) in local dev.
+
 ## 3. Frontend dependencies
 
 ```powershell
